@@ -44,6 +44,7 @@ Every template was deployed and tested end to end before it was published; each 
 - [Sim](https://railway.com/deploy/sim-1?referralCode=8ySoaR): AI agent workflows with scheduled runs (the Cron service), sign-in limited to your email
 - [SillyTavern](https://railway.com/deploy/sillytavern-official-image?referralCode=8ySoaR): official image, password-protected, chats on a volume
 - [Strapi](https://railway.com/deploy/strapi-2?referralCode=8ySoaR): Strapi 5 on Postgres, admin account set at deploy, uploads on a volume
+- [Terraria](https://railway.com/deploy/terraria?referralCode=8ySoaR): Terraria 1.4.5 server behind a password, the world on a volume and saved whenever the server stops
 - [Twenty](https://railway.com/deploy/twenty-2?referralCode=8ySoaR): Twenty CRM with its worker, Postgres, Redis and private file storage, admin account set at deploy
 - [Typebot](https://railway.com/deploy/typebot-2?referralCode=8ySoaR): chatbot builder and viewer on Postgres and Redis, with a mailbox so the sign-in code arrives on any Railway plan
 - [Ubuntu Desktop](https://railway.com/deploy/ubuntu-desktop-1?referralCode=8ySoaR): Ubuntu XFCE desktop in the browser with Claude Code, Codex, Chrome and VS Code, login required, home directory on a volume
