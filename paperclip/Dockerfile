@@ -1,9 +1,10 @@
-# Paperclip (https://github.com/paperclipai/paperclip, MIT) for Railway: the official image, unchanged,
+# Paperclip (https://github.com/paperclipai/paperclip, MIT) for Railway: the official image (pinned to a release
+# that passed our end-to-end test; bumped after each new release is tested), unchanged,
 # plus one start step. Paperclip's docs say an internet-facing (authenticated + public) instance can't be
 # claimed from the browser; the first admin needs a one-time invite from `paperclipai auth bootstrap-ceo`,
 # which the production image can't run as shipped. railway-bootstrap.mjs creates that invite the same way
 # and prints the link in the deploy logs, which only members of the Railway project can read.
-ARG PAPERCLIP_VERSION=latest
+ARG PAPERCLIP_VERSION=2026.1207.0
 FROM ghcr.io/paperclipai/paperclip:${PAPERCLIP_VERSION}
 COPY --chown=node:node railway-bootstrap.mjs /app/server/railway-bootstrap.mjs
 COPY railway-start.sh /usr/local/bin/railway-start.sh
