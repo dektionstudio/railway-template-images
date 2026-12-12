@@ -34,6 +34,7 @@ Every template was deployed and tested end to end before it was published; each 
 - [OpenHands](https://railway.com/deploy/openhands-1?referralCode=8ySoaR): OpenHands Agent Canvas behind a generated key, with Claude Code and Codex, home directory on a volume
 - [OpenMuse](https://railway.com/deploy/openmuse-1?referralCode=8ySoaR): CopilotKit's personal agent with a private browser worker, on Postgres
 - [Omnigent](https://railway.com/deploy/omnigent-1?referralCode=8ySoaR): Omnigent on Postgres with the admin set at deploy, plus a host on Railway so Claude Code, Codex and Pi sessions run without a laptop
+- [OpenMausBot](https://railway.com/deploy/openmausbot-3?referralCode=8ySoaR): an AI bot team on Claude Code, Codex or an OpenRouter key, email sign-in, everything on a volume
 - [OpenCode](https://railway.com/deploy/opencode-web?referralCode=8ySoaR): OpenCode's web UI with a password
 - [OpenDesign](https://railway.com/deploy/opendesign?referralCode=8ySoaR): OpenDesign with Claude Code, Codex and OpenCode installed
 - [Paperclip](https://railway.com/deploy/paperclip-official-image?referralCode=8ySoaR): Paperclip with Postgres, first admin invite in the deploy logs
@@ -74,6 +75,7 @@ These links carry my Railway referral code: if you create a Railway account thro
 - `n8n`: the official n8n image plus a start step that sets up the owner account from N8N_OWNER_EMAIL / N8N_OWNER_PASSWORD once n8n is ready
 - `niubigeo`: NiubiGEO's official image with its workbench and scheduling worker in one container, behind a password
 - `odoo`: the official Odoo 20 image plus a start step that writes the config (the image reads PORT as the database port), turns the database manager off with a generated master password, and sets up the database and admin login before the web server starts
+- `openmausbot`: the official OpenMausBot server image with Claude Code and Codex installed and Caddy as the way in (the server only listens inside its container), plus a one-time sign-in link in the deploy logs on the first start
 - `ollama`: the official Ollama image with Caddy in front checking OLLAMA_API_KEY (Ollama itself has no authentication), models pulled from OLLAMA_PULL_MODELS; port 11434 is open on the project's private network for Open WebUI, and llama.cpp gets as many threads as the container has CPUs (Railway shows the host's 48 cores)
 - `open-design`: OpenDesign's official image plus the Claude Code, Codex and OpenCode CLIs (upstream leaves them out and suggests a separate layer for servers), data and CLI logins on a volume
 - `openhands`: the official Agent Canvas image plus the Claude Code and Codex CLIs; the start step hands the volume to the openhands user, keeps /projects on it, refuses to start without LOCAL_BACKEND_API_KEY and passes that key to the agent server
