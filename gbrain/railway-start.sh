@@ -21,6 +21,8 @@ chown -R bun:bun /data
 as_bun() { setpriv --reuid=bun --regid=bun --init-groups "$@"; }
 
 cd /data
+# Optional, for templates that run GBrain next to another app: its database on a shared Postgres.
+if [ "$GBRAIN_CREATE_DATABASE" = "true" ]; then as_bun bun /opt/gbrain/railway-create-db.ts; fi
 if [ ! -f /data/.gbrain/config.json ]; then
   echo "[railway] first start: setting up the brain on Postgres"
   as_bun git config --global user.name "GBrain"
@@ -31,6 +33,8 @@ if [ ! -f /data/.gbrain/config.json ]; then
 fi
 # Setup migrations on a new brain, schema migrations after an upgrade; a no-op when nothing is pending.
 as_bun gbrain apply-migrations --yes --no-autopilot-install
+# Optional: a key the other app already has. GBrain starts even if this fails; you can mint keys in the dashboard.
+if [ -n "$GBRAIN_AGENT_TOKEN" ]; then as_bun bun /opt/gbrain/railway-agent-key.ts || echo "[railway] the agents' key was not registered"; fi
 
 # The worker drains the job queue (embedding, sync, subagent jobs). GBRAIN_AUTOPILOT=true runs autopilot
 # instead, which brings its own worker and also runs the maintenance cycle (it spends model tokens).

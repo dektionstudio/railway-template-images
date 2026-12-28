@@ -13,5 +13,6 @@ RUN git clone --depth 1 --branch "${GBRAIN_REF}" https://github.com/garrytan/gbr
  && chmod +x src/cli.ts \
  && ln -s /opt/gbrain/src/cli.ts /usr/local/bin/gbrain \
  && rm -rf .git test tests evals
+COPY railway-create-db.ts railway-agent-key.ts /opt/gbrain/
 COPY railway-start.sh /railway-start.sh
 ENTRYPOINT ["/bin/bash", "/railway-start.sh"]

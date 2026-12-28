@@ -7,6 +7,7 @@
 ARG PAPERCLIP_VERSION=2026.1221.0
 FROM ghcr.io/paperclipai/paperclip:${PAPERCLIP_VERSION}
 COPY --chown=node:node railway-bootstrap.mjs /app/server/railway-bootstrap.mjs
+COPY railway-gbrain.mjs /usr/local/lib/railway-gbrain.mjs
 COPY railway-start.sh /usr/local/bin/railway-start.sh
 RUN chmod 755 /usr/local/bin/railway-start.sh
 # The image's entrypoint (tini + docker-entrypoint.sh) stays: it fixes volume ownership and drops to the node user.
