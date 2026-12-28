@@ -7,6 +7,14 @@ for v in GBRAIN_DATABASE_URL GBRAIN_ADMIN_BOOTSTRAP_TOKEN GBRAIN_PUBLIC_URL; do
 done
 if [ ${#GBRAIN_ADMIN_BOOTSTRAP_TOKEN} -lt 32 ]; then echo "[railway] GBRAIN_ADMIN_BOOTSTRAP_TOKEN must be 32+ characters"; exit 1; fi
 
+# Newer GBrain releases require TLS for any Postgres that isn't local, and the pgvector image has none. Railway's
+# private network is already encrypted (WireGuard), so opt out there and only there; a sslmode in the URL wins.
+case "$GBRAIN_DATABASE_URL" in
+  *sslmode=*) ;;
+  *.railway.internal*\?*) export GBRAIN_DATABASE_URL="$GBRAIN_DATABASE_URL&sslmode=disable" ;;
+  *.railway.internal*) export GBRAIN_DATABASE_URL="$GBRAIN_DATABASE_URL?sslmode=disable" ;;
+esac
+
 export GBRAIN_HOME=/data HOME=/data
 mkdir -p /data/brain
 chown -R bun:bun /data
