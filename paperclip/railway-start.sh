@@ -10,10 +10,9 @@ if [ -z "$PAPERCLIP_ACPX_PROVIDER_PACKAGE_ROOT" ] && [ -f "$pack/package.json" ]
   export PAPERCLIP_ACPX_PROVIDER_PACKAGE_ROOT="$pack" PAPERCLIP_ACPX_PROVIDER_PACKAGE_MANIFEST="$pack/package.json"
 fi
 # Waits for the server in the background, then prints the first admin's invite link if nobody has claimed
-# the instance yet.
-node --import ./server/node_modules/tsx/dist/loader.mjs server/railway-bootstrap.mjs &
+# the instance yet. It starts a little later, so it doesn't slow down the server's own start.
+(sleep 10; exec node --import ./server/node_modules/tsx/dist/loader.mjs server/railway-bootstrap.mjs) &
+set -- --import ./server/node_modules/tsx/dist/loader.mjs --import ./server/railway-runner.mjs
 # Only in the Paperclip + GBrain template: connect the shared memory to every company, from inside the server process.
-if [ -n "$GBRAIN_MCP_URL" ] && [ -n "$GBRAIN_AGENT_TOKEN" ]; then
-  exec node --import ./server/node_modules/tsx/dist/loader.mjs --import ./server/railway-gbrain.mjs server/dist/index.js
-fi
-exec node --import ./server/node_modules/tsx/dist/loader.mjs server/dist/index.js
+if [ -n "$GBRAIN_MCP_URL" ] && [ -n "$GBRAIN_AGENT_TOKEN" ]; then set -- "$@" --import ./server/railway-gbrain.mjs; fi
+exec node "$@" server/dist/index.js
