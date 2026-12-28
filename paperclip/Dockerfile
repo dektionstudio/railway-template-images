@@ -4,7 +4,7 @@
 # claimed from the browser; the first admin needs a one-time invite from `paperclipai auth bootstrap-ceo`,
 # which the production image can't run as shipped. railway-bootstrap.mjs creates that invite the same way
 # and prints the link in the deploy logs, which only members of the Railway project can read.
-ARG PAPERCLIP_VERSION=2026.1207.0
+ARG PAPERCLIP_VERSION=2026.1221.0
 FROM ghcr.io/paperclipai/paperclip:${PAPERCLIP_VERSION}
 COPY --chown=node:node railway-bootstrap.mjs /app/server/railway-bootstrap.mjs
 COPY railway-start.sh /usr/local/bin/railway-start.sh
