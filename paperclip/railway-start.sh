@@ -2,10 +2,18 @@
 # Runs as the node user (the image's entrypoint drops privileges before this).
 set -e
 cd /app
-# Only in the Paperclip + GBrain template: give the agent CLIs their shared memory.
-if [ -n "$GBRAIN_MCP_URL" ] && [ -n "$GBRAIN_AGENT_TOKEN" ]; then node /usr/local/lib/railway-gbrain.mjs || true; fi
+# Paperclip's runner (the default for new Claude agents) refuses to start Claude in the official image, because the
+# image keeps the package outside the folder the check expects: https://github.com/paperclipai/paperclip/issues/18557
+# Point the check at the copy the image ships for this. Remove once upstream's fix (#20710) is released.
+pack=/opt/paperclip-runner/provider-pack
+if [ -z "$PAPERCLIP_ACPX_PROVIDER_PACKAGE_ROOT" ] && [ -f "$pack/package.json" ]; then
+  export PAPERCLIP_ACPX_PROVIDER_PACKAGE_ROOT="$pack" PAPERCLIP_ACPX_PROVIDER_PACKAGE_MANIFEST="$pack/package.json"
+fi
 # Waits for the server in the background, then prints the first admin's invite link if nobody has claimed
 # the instance yet.
 node --import ./server/node_modules/tsx/dist/loader.mjs server/railway-bootstrap.mjs &
-# Upstream's own start command.
+# Only in the Paperclip + GBrain template: connect the shared memory to every company, from inside the server process.
+if [ -n "$GBRAIN_MCP_URL" ] && [ -n "$GBRAIN_AGENT_TOKEN" ]; then
+  exec node --import ./server/node_modules/tsx/dist/loader.mjs --import ./server/railway-gbrain.mjs server/dist/index.js
+fi
 exec node --import ./server/node_modules/tsx/dist/loader.mjs server/dist/index.js
