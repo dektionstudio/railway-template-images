@@ -4,6 +4,8 @@
 ARG AGENT_CANVAS_VERSION=1.26.0
 FROM ghcr.io/openhands/agent-canvas:${AGENT_CANVAS_VERSION}
 USER root
-RUN npm install -g @anthropic-ai/claude-code @openai/codex && npm cache clean --force
+# npm 12 (in newer base images) skips install scripts, which leaves claude without its binary; run it explicitly.
+RUN npm install -g @anthropic-ai/claude-code @openai/codex && node "$(npm root -g)/@anthropic-ai/claude-code/install.cjs" \
+ && npm cache clean --force && claude --version && codex --version
 COPY railway-start.sh /railway-start.sh
 ENTRYPOINT ["/bin/sh", "/railway-start.sh"]
