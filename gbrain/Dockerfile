@@ -1,7 +1,8 @@
 # GBrain on Railway: the brain on Postgres + pgvector, served over HTTP MCP (OAuth 2.1, admin dashboard) with the
 # jobs worker next to it. Upstream ships no image; this installs the tagged release the way its docs describe
 # (git clone + bun install, autopilot install off).
-FROM oven/bun:1.4.3-debian
+ARG BUN_TAG=1.4.3-debian
+FROM oven/bun:${BUN_TAG}
 ARG GBRAIN_REF=v0.60.311.0
 RUN apt-get update \
  && apt-get install -y --no-install-recommends git ca-certificates curl \
