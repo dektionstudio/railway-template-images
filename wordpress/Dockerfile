@@ -4,7 +4,8 @@
 # - PHP limits for real sites: 128 MB uploads, 256 MB memory
 # - real visitor IPs from Railway's proxy (mod_remoteip), so logs and security plugins see clients
 # - WP-CLI (run it from a shell opened with `railway ssh`: wp --allow-root ...)
-FROM wordpress:7.1-php8.4-apache
+ARG WORDPRESS_TAG=7.1-php8.4-apache
+FROM wordpress:${WORDPRESS_TAG}
 
 RUN a2dismod -f mpm_event mpm_worker >/dev/null 2>&1 || true \
     && a2enmod mpm_prefork rewrite headers expires remoteip \
